@@ -23,6 +23,21 @@ const map = new maplibregl.Map({
     zoom: 1 // starting zoom
 });
 
+// map.on('load', () => {
+//   // add mapterhorn
+//   map.addSource('terrainSource', {
+//     type: 'raster-dem',
+//     url: 'https://tiles.mapterhorn.com/tilejson.json',
+//     // encoding: 'terrarium',
+//     // tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
+//     // tileSize: 256,
+//     // maxzoom: 15,
+//     // minzoom: 1,
+//   });
+//   map.setTerrain({ source: 'terrainSource', exaggeration: 1.0 });
+// })
+
+
 // Convert Cartesian coordinates to latitude and longitude
 function ecefToLngLatAlt(x: number, y: number, z: number) {
     const a = 6378137.0;
@@ -214,6 +229,6 @@ async function load3dtiles(url: string, altOffset = 0) {
     map.addLayer(customLayer);
 };
 
-load3dtiles("https://dev.smellman.org/static/plateau/osaka-test/tileset.json", 0);
-
+//load3dtiles("https://dev.smellman.org/static/plateau/osaka-test/tileset.json", 0);
+load3dtiles("https://dev.smellman.org/static/plateau/tokyo23ku/tileset.json", 0);
 
